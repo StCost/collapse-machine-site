@@ -32,6 +32,16 @@
   ol li::before { content: none; }
   ol li { padding-left: 4px; }
   .links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 14px; }
+  form label { display: flex; flex-direction: column; gap: 4px; color: var(--dim); }
+  form .full { grid-column: 1 / -1; }
+  input, textarea { width: 100%; padding: 9px 10px; font: inherit; color: var(--text); background: var(--pane); border: 2px solid var(--line); }
+  input:focus, textarea:focus { border-color: var(--lamp); outline: none; }
+  form button { justify-self: start; padding: 9px 22px; font: inherit; font-weight: 700; color: var(--glass); background: var(--lamp); border: 2px solid var(--lamp); cursor: pointer; }
+  form button:hover, form button:focus-visible { background: var(--core); }
+  form button:disabled { opacity: .5; cursor: default; }
+  form .trap { position: absolute; left: -9999px; }
+  #sent { margin-top: 12px; color: var(--core); }
 </style>
 </head>
 <body>
@@ -45,6 +55,7 @@
     <p class="state">Co-op: host, join or use a dedicated server. Steam friend invites. One day lasts 48 minutes.</p>
     <div class="cta">
       <a href="https://store.steampowered.com/app/2980830/">Wishlist on Steam</a>
+      <a href="#playtest">Request a playtest</a>
       <a href="changelog/">Changelog</a>
       <a href="https://discord.com/invite/xQwWSFDC8Y">Discord</a>
     </div>
@@ -70,6 +81,22 @@
       <div class="card"><img src="changelog/img/1.1.jpg" alt="Machine in a hall" loading="lazy" width="1600" height="900"><div><h3>Halls</h3><p>Every hall has a large machine.</p></div></div>
     </div>
   </section>
+  <section class="block" id="playtest">
+    <h2>Request a playtest</h2>
+    <p>The game is in closed alpha. Leave your email to ask for access. It is used only for playtest invites and is not shown to anyone else.</p>
+    <br>
+    <form id="ask" action="https://docs.google.com/forms/d/e/1FAIpQLSdU15uF0blGLMLEVPCKKqyS7cNktMeeEz-DSiOBLTGpilolpQ/formResponse" method="post">
+      <label>Email (required)<input type="email" name="entry.2002839837" required maxlength="200" autocomplete="email"></label>
+      <label>Name or nickname (required)<input name="entry.1334671384" required maxlength="100" autocomplete="nickname"></label>
+      <label>Steam profile link<input name="entry.1574096353" maxlength="200"></label>
+      <label>Discord name<input name="entry.2071215536" maxlength="100"></label>
+      <label class="full">PC: processor, graphics card, RAM<input name="entry.1548897636" maxlength="300"></label>
+      <label class="full">Anything else<textarea name="entry.339776842" rows="3" maxlength="1000"></textarea></label>
+      <label class="trap" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="full" type="submit">Send request</button>
+    </form>
+    <p id="sent" role="status"></p>
+  </section>
   <section class="block">
     <h2>Latest version</h2>
     <p id="latest"><a href="changelog/">Changelog</a></p>
@@ -93,6 +120,19 @@
   ink(document.querySelector("h1"), "COLLAPSE MACHINE", innerWidth < 600 ? 3 : 7);
   for (const h of document.querySelectorAll("section.block > h2")) ink(h, h.textContent, 2.6);
   document.getElementById("latest").firstChild.textContent = `Version ${VERSIONS[0].v}: ${VERSIONS[0].title}`;
+  // the answers go to a Google Form; its reply cannot be read from here, only a failed connection shows
+  const ask = document.getElementById("ask"), sent = document.getElementById("sent");
+  ask.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const data = new FormData(ask), button = ask.querySelector("button");
+    if (data.get("website")) return;                  // filled in only by bots
+    data.delete("website");
+    button.disabled = true; sent.textContent = "Sending...";
+    fetch(ask.action, { method: "POST", mode: "no-cors", body: new URLSearchParams(data) })
+      .then(() => { ask.reset(); sent.textContent = "Request sent."; })
+      .catch(() => { sent.textContent = "Not sent. Check your connection and try again."; })
+      .finally(() => { button.disabled = false; });
+  });
 </script>
 </body>
 </html>

@@ -1,0 +1,2 @@
+#!/bin/sh
+git show :changelog/versions.js | node .githooks/check-versions.js

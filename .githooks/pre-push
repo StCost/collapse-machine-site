@@ -1,0 +1,5 @@
+#!/bin/sh
+# GitHub Pages publishes what is pushed, so this is the last check before the public page.
+while read ref sha rest; do
+  case "$sha" in *[!0]*) git show "$sha:changelog/versions.js" | node .githooks/check-versions.js || exit 1 ;; esac
+done

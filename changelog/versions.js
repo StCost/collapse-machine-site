@@ -4,8 +4,26 @@
 //   - no story voice, no advice or warnings, no selling words
 //   - COLLAPSE MACHINE always in capitals
 // Newest first. A new version is one new block at the top. No dates. title, image and caption are optional.
-// VERSIONS lists released versions only. Unreleased plans go in ROADMAP, and only ones the user approved for the site.
+// Public page: nothing unreleased here (no next version, no next operation).
 const VERSIONS = [
+  { v: "1.9", title: "Welder and journal",
+    image: "img/1.9.jpg", caption: "Hive block at dusk",
+    new: ["The welder repairs: left button cuts, right button welds. Hold it on a lost piece or a broken door and it comes back, from its own remains or from ferronite. The screen shows how much of it is sound",
+            "The scanner sends out a bubble: a thin amber line runs over everything it passes, and markers appear as it reaches them",
+            "Journal: every operation of your character, from the pause menu or with J",
+            "The second truck at the station has seats for three"],
+    changes: ["Stronger colours and more distance in the picture; warm light in the shade",
+            "In a storm you see who comes close; far things still vanish in the dust",
+            "HIVE BLOCK is easier to read: a warm lamp over every flight of stairs, pale edges on the steps, calmer windows and walls, mutants stand out from the background",
+            "Things are lifted from where they lie; the larger or heavier, the slower",
+            "The truck is louder than the wind when you drive"],
+    fixes: ["Fixed shadows jumping as the day goes by",
+            "Fixed a gap between the ground and the walls of a HIVE BLOCK that goes down",
+            "Fixed hills and blocks looking cut out against the sky in dust",
+            "Fixed far blocks on the horizon vanishing when you drive away",
+            "Fixed mutants often dying under the pieces they claw loose",
+            "Fixed kegs hanging above the floor",
+            "Fixed co-op guests getting different floors and rooms in HIVE BLOCK than the host"] },
   { v: "1.8", title: "Hive block",
     image: "img/1.8.jpg", caption: "Nest in a hive block",
     new: ["Operation: HIVE BLOCK. A housing block overgrown from its nests, above or below ground",
@@ -147,15 +165,6 @@ const VERSIONS = [
 
 // Major plans only, nearest first. Planned, not done. No dates.
 const ROADMAP = [
-  { title: "1.9", lead: "Coming next",
-    plans: ["Welder: the left button cuts, the right one welds. It shows how sound a spot is",
-            "Better sliding",
-            "Scanner sends out a bubble that shows shapes and finds things as it reaches them",
-            "Clearer picture in storms, stronger colours",
-            "Mutants claw through walls better",
-            "Lift",
-            "Journal",
-            "New truck with working seats, if ready"] },
   { title: "2.0", lead: "Operations",
     plans: ["Start aboard the ship in orbit",
             "Choose the place and difficulty together on a wall-wide screen",
@@ -169,11 +178,15 @@ const ROADMAP = [
   { title: "2.1", lead: "Guns and a bigger world",
     plans: ["New guns: laser carbine, lightning shotgun, grenade launcher and more. Mutants use them too",
             "Aiming over sights. Guns are thrown away when spent",
+            "Sixteen melee weapons, each fighting in its own way",
+            "Armed mutants",
             "Items and tools in finer detail, with ORDER's own look",
             "Land with plants, a giant tower, bridges and wires",
             "New storm and fire"] },
   { title: "Later", lead: "Further plans",
     plans: ["Creatures to catch and carry",
+            "Living animals and plants",
+            "HIVE BLOCK with open yards, doors, windows and furnished homes",
             "Sandstorm that comes from the horizon",
             "More biomes: extreme cold, extreme heat, plains, mountains and others",
             "Own locations, creatures and plants in each biome",
@@ -184,5 +197,6 @@ const ROADMAP = [
             "New look for the planet's industry, plants and animals",
             "Safer rubble, smoother shadows",
             "Mutants that are easier to see",
-            "Tools with weight"] },
+            "Tools with weight",
+            "Better sliding"] },
 ];

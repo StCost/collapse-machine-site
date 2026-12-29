@@ -23,9 +23,9 @@ h1 .ink svg { filter: drop-shadow(0 0 3px rgba(255, 135, 26, .65)); }
 /* the timeline: one line down the left, a node at every entry */
 main { position: relative; padding-left: 34px; }
 main::before { content: ""; position: absolute; left: 8px; top: 6px; bottom: 0; width: 2px; background: var(--line); }
-article, .roadmap { position: relative; margin-bottom: 22px; border: 2px solid var(--line); background: var(--pane); }
-article::before, .roadmap::before { content: ""; position: absolute; left: -33px; top: 22px; width: 12px; height: 12px; background: var(--glass); border: 2px solid var(--lamp); }
-article::after, .roadmap::after { content: ""; position: absolute; left: -21px; top: 27px; width: 19px; height: 2px; background: var(--line); }
+article { position: relative; margin-bottom: 22px; border: 2px solid var(--line); background: var(--pane); }
+article::before { content: ""; position: absolute; left: -33px; top: 22px; width: 12px; height: 12px; background: var(--glass); border: 2px solid var(--lamp); }
+article::after { content: ""; position: absolute; left: -21px; top: 27px; width: 19px; height: 2px; background: var(--line); }
 article.current { border-color: var(--lamp); }
 article.current::before { background: var(--lamp); }
 .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 14px 18px; border-bottom: 2px solid var(--line);
@@ -44,16 +44,11 @@ ul { list-style: none; margin: 0 0 16px; padding: 0; color: var(--text); }
 ul:last-child { margin-bottom: 0; }
 li { position: relative; padding-left: 20px; margin: 0 0 6px; }
 li::before { content: ">"; position: absolute; left: 0; color: var(--lamp); }
-.roadmap { border-style: dashed; }
-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 14px 18px; cursor: pointer; list-style: none; }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: "[ open ]"; margin-left: auto; color: var(--dim); }
-details[open] summary::after { content: "[ close ]"; }
-summary:hover, summary:focus-visible { background: rgba(255, 135, 26, .14); outline: none; }
-.plans { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; padding: 18px; border-top: 2px dashed var(--line); }
-.plans section { border-left: 2px solid var(--line); padding-left: 14px; }
-.plans p { color: var(--dim); margin-bottom: 8px; }
-.plans h3 { color: var(--core); margin-bottom: 4px; }
+article.planned { border-style: dashed; }
+.tabs { display: flex; gap: 8px; margin-top: 18px; }
+.tabs a { padding: 8px 18px; border: 2px solid var(--line); text-decoration: none; }
+.tabs a[aria-current] { border-color: var(--lamp); background: var(--lamp); color: var(--glass); font-weight: 700; }
+.tabs a:not([aria-current]):hover, .tabs a:focus-visible { border-color: var(--lamp); outline: none; }
 .end { padding-left: 34px; color: var(--dim); }
 dialog { max-width: 96vw; max-height: 96vh; padding: 0; border: 2px solid var(--lamp); background: var(--pane); color: var(--text); }
 dialog img { display: block; max-width: 92vw; max-height: 84vh; }
@@ -63,11 +58,11 @@ dialog::backdrop { background: rgba(5, 2, 1, .9); }
   .screen { padding: 18px 10px 40px; }
   main { padding-left: 22px; }
   main::before { left: 4px; }
-  article::before, .roadmap::before { left: -23px; width: 10px; height: 10px; }
-  article::after, .roadmap::after { left: -13px; width: 11px; }
+  article::before { left: -23px; width: 10px; height: 10px; }
+  article::after { left: -13px; width: 11px; }
   .end { padding-left: 22px; }
   .body { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 12px; }
-  .head, summary { padding: 12px; }
+  .head { padding: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } html { scroll-behavior: auto; } }
 .name { color: var(--text); font-size: 18px; }

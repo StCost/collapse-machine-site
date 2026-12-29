@@ -4,144 +4,108 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>COLLAPSE MACHINE · Dreaming Saints</title>
-<meta name="description" content="Co-op first-person game on the planet Emporia. Closed alpha.">
+<meta name="description" content="Co-op first-person game for PC. Closed alpha.">
 <link rel="icon" href="media/mark-64.png" type="image/png">
 <meta property="og:title" content="COLLAPSE MACHINE · Dreaming Saints">
-<meta property="og:description" content="Co-op first-person game on the planet Emporia. Closed alpha.">
+<meta property="og:description" content="Co-op first-person game for PC. Closed alpha.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://collapsemachine.dreamingsaints.com/media/new/truck.jpg">
+<meta property="og:image" content="https://collapsemachine.dreamingsaints.com/media/v2/hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://collapsemachine.dreamingsaints.com/media/new/truck.jpg">
+<meta name="twitter:image" content="https://collapsemachine.dreamingsaints.com/media/v2/hero.jpg">
+<link rel="stylesheet" href="changelog/solidos.css">
 <style>
-  :root { --night: #0d0a08; --panel: #17110c; --beige: #ded9c8; --orange: #d6681c; --hot: #ff8000; --lamp: #ff9a3d; --blue: #345b85; --dim: #a8a092; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { background: var(--night); scroll-behavior: smooth; overflow-x: clip; }
-  body { color: var(--beige); font: 18px/1.55 "Bahnschrift", "Roboto Condensed", "Arial Narrow", "Segoe UI", sans-serif; }
-  img { display: block; width: 100%; height: auto; }
-  a { color: var(--lamp); }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .ink { display: flex; flex-wrap: wrap; column-gap: calc(var(--px) * 7); row-gap: calc(var(--px) * 3); }
-  .ink svg { display: block; overflow: visible; fill: none; stroke: currentColor; stroke-width: .62; stroke-linecap: round; stroke-linejoin: round; width: calc(var(--w) * var(--px)); height: calc(6 * var(--px)); max-width: 100%; }
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
-
-  header { position: relative; min-height: max(600px, 100vh); display: flex; flex-direction: column; justify-content: space-between; isolation: isolate; }
-  header > img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 40% 50%; z-index: -2; }
-  header::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, var(--night) 4%, rgba(13,10,8,.78) 34%, rgba(13,10,8,0) 62%), linear-gradient(to bottom, rgba(13,10,8,.75), transparent 18%); }
-  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; padding-top: 18px; padding-bottom: 18px; width: 100%; }
-  nav img { width: 42px; height: 42px; }
-  nav .home { display: flex; align-items: center; gap: 12px; }
-  nav a { color: var(--beige); text-decoration: none; text-transform: uppercase; letter-spacing: 2px; font-size: 15px; }
-  nav a:hover, nav a:focus-visible { color: var(--lamp); }
-  nav .home { margin-right: auto; }
-  .title { width: 100%; padding-bottom: 46px; }
-  h1 { color: var(--beige); margin-bottom: 22px; }
-  h1 .ink svg { stroke-width: .8; filter: drop-shadow(0 4px 0 rgba(0,0,0,.65)); }
-  .plate { display: inline-block; padding: 4px 16px; background: var(--orange); color: var(--night); font-weight: 700; letter-spacing: 3px; clip-path: polygon(0 0, 100% 0, 100% 60%, calc(100% - 12px) 100%, 0 100%); }
-  .lead { font-size: clamp(24px, 3vw, 38px); line-height: 1.15; margin-top: 14px; max-width: 760px; text-shadow: 0 2px 8px #000; }
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-  .cta a { padding: 13px 28px; background: rgba(13,10,8,.8); border: 2px solid var(--beige); color: var(--beige); text-decoration: none; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%); }
-  .cta a:first-child { background: var(--hot); border-color: var(--hot); color: var(--night); }
-  .cta a:hover, .cta a:focus-visible { background: var(--beige); border-color: var(--beige); color: var(--night); }
-
-  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); background: var(--beige); color: var(--night); }
-  .facts p { padding: 20px 26px; border-right: 2px solid rgba(13,10,8,.2); font-size: 20px; font-weight: 700; text-transform: uppercase; }
-  .facts span { display: block; font-size: 13px; letter-spacing: 3px; color: #8a4310; }
-
-  section.block { margin-top: 100px; }
-  section.block > h2 { color: var(--beige); margin-bottom: 30px; padding-left: 18px; border-left: 10px solid var(--orange); }
-  .job { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-  .job li { counter-increment: step; display: flex; flex-direction: column; background: var(--panel); }
-  .job li p { flex: 1; }
-  .job img { aspect-ratio: 16 / 9; object-fit: cover; }
-  .job p { display: flex; align-items: center; gap: 18px; padding: 16px 20px; font-size: 24px; font-weight: 700; text-transform: uppercase; border-bottom: 4px solid var(--orange); }
-  .job p::before { content: counter(step); font-size: 44px; line-height: 1; color: var(--orange); }
-  .cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
-  .card { grid-column: span 2; position: relative; background: var(--panel); overflow: hidden; }
-  .card.big { grid-column: span 3; }
-  .card img { aspect-ratio: 16 / 9; object-fit: cover; }
-  .card div { position: absolute; inset: auto 0 0; padding: 44px 18px 14px; background: linear-gradient(transparent, rgba(13,10,8,.94) 70%); }
-  .card h3 { font-size: 24px; text-transform: uppercase; color: var(--beige); border-left: 6px solid var(--orange); padding-left: 10px; line-height: 1.1; }
-  .card.power h3 { border-color: var(--blue); }
-  .card p { font-size: 16px; margin-top: 4px; }
-  .band { margin-top: 100px; aspect-ratio: 21 / 8; object-fit: cover; min-height: 220px; }
-
-  #playtest { background: var(--panel); border-top: 6px solid var(--orange); padding: 36px clamp(18px, 4vw, 48px); }
-  #playtest h2 { margin-bottom: 18px; }
-  form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 14px; margin-top: 22px; }
+  .screen { max-width: 1120px; }
+  /* the tube: scanlines and a darker rim, as on the game's menu */
+  body::after { content: ""; position: fixed; inset: 0; z-index: 5; pointer-events: none;
+    background: repeating-linear-gradient(transparent 0 2px, rgba(0, 0, 0, .22) 2px 3px);
+    box-shadow: inset 0 0 120px 30px #000; }
+  .top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: var(--dim); margin-bottom: 26px; }
+  .top a { color: var(--dim); }
+  .main { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 30px; align-items: end; margin-bottom: 30px; }
+  h1 { display: inline-block; max-width: 100%; }
+  .genre { margin: 16px 0 22px; color: var(--text); }
+  .menu a { display: block; width: min(100%, 560px); padding: 9px 16px; border-left: 4px solid transparent; text-decoration: none; filter: drop-shadow(0 0 3px rgba(255, 135, 26, .5)); }
+  .menu a:first-child, .menu a:hover, .menu a:focus-visible { border-left-color: var(--lamp); color: var(--core); outline: none;
+    background: linear-gradient(90deg, rgba(255, 135, 26, .18), transparent); }
+  .menu:hover a:first-child:not(:hover) { border-left-color: transparent; background: none; color: var(--lamp); }
+  .tower { width: 100%; height: 360px; fill: none; stroke: var(--lamp); stroke-width: 1; opacity: .55; filter: drop-shadow(0 0 3px rgba(255, 135, 26, .6)); }
+  .pane { border: 2px solid var(--line); background: var(--pane); margin-bottom: 26px; }
+  .pane > h2 { padding: 14px 18px; border-bottom: 2px solid var(--line); border-left: 6px solid var(--lamp); background: linear-gradient(90deg, rgba(255, 135, 26, .14), transparent 70%); }
+  .in { padding: 18px; color: var(--text); }
+  figure { margin: 0; border: 2px solid var(--line); background: var(--glass); }
+  figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  figcaption { padding: 6px 12px; color: var(--dim); }
+  .big { margin-bottom: 26px; border-color: var(--lamp); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+  .in ul { margin: 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  @media (max-width: 760px) { .main { grid-template-columns: minmax(0, 1fr); } .tower { display: none; } }
+  form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 14px; }
   form label { display: flex; flex-direction: column; gap: 4px; color: var(--dim); }
   form .full { grid-column: 1 / -1; }
-  input, textarea { width: 100%; padding: 11px 12px; font: inherit; color: var(--beige); background: var(--night); border: 2px solid #3b3229; }
+  input, textarea { width: 100%; padding: 9px 10px; font: inherit; color: var(--text); background: var(--pane); border: 2px solid var(--line); }
   input:focus, textarea:focus { border-color: var(--lamp); outline: none; }
-  form button { justify-self: start; padding: 12px 34px; font: inherit; font-weight: 700; text-transform: uppercase; color: var(--night); background: var(--hot); border: 0; cursor: pointer; }
-  form button:hover, form button:focus-visible { background: var(--beige); }
+  form button { justify-self: start; padding: 9px 22px; font: inherit; font-weight: 700; color: var(--glass); background: var(--lamp); border: 2px solid var(--lamp); cursor: pointer; }
+  form button:hover, form button:focus-visible { background: var(--core); }
   form button:disabled { opacity: .5; cursor: default; }
   form .trap { position: absolute; left: -9999px; }
-  #sent { margin-top: 12px; color: var(--lamp); }
-
-  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 30px; }
-  .links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 10px; }
-  h3.small { font-size: 14px; letter-spacing: 3px; color: var(--dim); text-transform: uppercase; }
-  footer { margin-top: 90px; padding: 44px 0 56px; border-top: 2px solid #2a221b; }
-  @media (max-width: 900px) {
-    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .card, .card.big { grid-column: span 1; }
-  }
-  @media (max-width: 640px) {
-    .job, .cards { grid-template-columns: minmax(0, 1fr); }
-    header > img { object-position: 30% 50%; }
-    nav a:not(.home) { font-size: 13px; }
-    section.block { margin-top: 70px; }
-  }
+  #sent { margin-top: 12px; color: var(--core); }
 </style>
 </head>
 <body>
 <!-- Wording rule: see the top of changelog/versions.js. This page is written by hand. -->
-<header>
-  <img src="media/v2/hero.jpg" alt="The ORDER truck at a station in the desert" width="1600" height="830" fetchpriority="high">
-  <nav class="wrap"><a class="home" href="https://dreamingsaints.com/"><img src="media/v2/mark.svg" alt="" width="42" height="42">Dreaming Saints</a><a href="changelog/">Changelog</a><a href="#playtest">Playtest</a><a href="https://discord.com/invite/xQwWSFDC8Y">Discord</a></nav>
-  <div class="title wrap">
-    <h1>COLLAPSE MACHINE</h1>
-    <p class="plate">CLOSED ALPHA</p>
-    <p class="lead">Co-op first-person game on the planet Emporia. A new version, made from scratch on a new engine.</p>
-    <div class="cta">
-      <a href="https://store.steampowered.com/app/2980830/">Wishlist on Steam</a>
-      <a href="#playtest">Request a playtest</a>
-      <a href="changelog/">Changelog</a>
+<div class="screen">
+  <p class="top"><span id="system">SolidOS</span><a href="https://dreamingsaints.com/">Dreaming Saints</a></p>
+  <header class="main">
+    <div>
+      <h1>COLLAPSE MACHINE</h1>
+      <p class="genre">Co-op first-person game for PC. Closed alpha.</p>
+      <nav class="menu">
+        <a href="https://store.steampowered.com/app/2980830/">Wishlist on Steam</a>
+        <a href="#playtest">Request a playtest</a>
+        <a href="changelog/">Changelog</a>
+        <a href="https://discord.com/invite/xQwWSFDC8Y">Discord</a>
+      </nav>
     </div>
-  </div>
-</header>
-<div class="facts">
-  <p><span>Co-op</span>Host, join or use a dedicated server</p>
-  <p><span>Friends</span>Steam invites</p>
-  <p><span>One day</span>48 minutes</p>
-  <p><span>Latest</span><a id="latest" href="changelog/" style="color:inherit">Changelog</a></p>
-</div>
-<main class="wrap">
-  <section class="block">
-    <h2>The job</h2>
-    <ol class="job">
-      <li><img src="media/v2/away.jpg" alt="A station with a radio mast in the desert" loading="lazy" width="960" height="540"><p>Drive in, open the scanner, follow the markers</p></li>
-      <li><img src="media/v2/repair.jpg" alt="A broken panel inside the station" loading="lazy" width="960" height="540"><p>Repair the station</p></li>
-      <li><img src="media/v2/crystals.jpg" alt="A hall with a crystal machine" loading="lazy" width="960" height="540"><p>Take the crystals and load the truck</p></li>
-      <li><img src="media/new/truck.jpg" alt="The truck in a red canyon" loading="lazy" width="1600" height="900"><p>Drive away</p></li>
-    </ol>
-  </section>
-  <section class="block">
-    <h2>In the game</h2>
-    <div class="cards">
-      <div class="card big"><img src="media/v2/mutant.jpg" alt="Mutant leaping" loading="lazy" width="1152" height="648"><div><h3>Mutants</h3><p>They break doors and walls and dig to you.</p></div></div>
-      <div class="card big power"><img src="media/v2/cave.jpg" alt="Crystals" loading="lazy" width="960" height="540"><div><h3>Crystals</h3><p>Mine them. One hit breaks a crystal.</p></div></div>
-      <div class="card power"><img src="changelog/img/0.6.jpg" alt="Barrels" loading="lazy" width="1600" height="900"><div><h3>Barrels</h3><p>Fire, blast, freeze and lightning.</p></div></div>
-      <div class="card"><img src="changelog/img/1.6.jpg" alt="Destruction" loading="lazy" width="1600" height="900"><div><h3>Destruction</h3><p>Buildings and ground can be destroyed.</p></div></div>
-      <div class="card"><img src="changelog/img/1.5.jpg" alt="Nail gun" loading="lazy" width="1600" height="900"><div><h3>Nail gun</h3><p>It shoots nails and overheats.</p></div></div>
+    <svg class="tower" viewBox="0 0 260 360" aria-hidden="true"></svg>
+  </header>
+  <figure class="big"><img src="media/v2/hero.jpg" alt="Truck at the station" fetchpriority="high"><figcaption>Truck at the station</figcaption></figure>
+  <section class="pane" id="about">
+    <h2>About</h2>
+    <div class="in">
+      <p>You and your crew drive to a station on the planet Emporia. You repair it while mutants attack, load its crystals into the truck and drive away.</p>
     </div>
   </section>
-</main>
-<img class="band" src="media/v2/yard.jpg" alt="The station yard" loading="lazy" width="1600" height="900">
-<main class="wrap">
-  <section class="block" id="playtest">
+  <section class="pane" id="features">
+    <h2>Features</h2>
+    <div class="in">
+      <ul>
+        <li>Co-op: host, join or use a dedicated server. Steam invites</li>
+        <li>Mutants break doors and walls and dig to you</li>
+        <li>Buildings and ground can be destroyed</li>
+        <li>Barrels burn, explode, freeze or shock</li>
+        <li>Day and night cycle</li>
+      </ul>
+    </div>
+  </section>
+  <section class="pane" id="screenshots">
+    <h2>Screenshots</h2>
+    <div class="in">
+      <div class="grid">
+      <figure><img src="media/v2/repair.jpg" alt="Repair panel" loading="lazy"><figcaption>Repair panel</figcaption></figure>
+      <figure><img src="media/v2/cave.jpg" alt="Crystals" loading="lazy"><figcaption>Crystals</figcaption></figure>
+      <figure><img src="media/v2/mutant.jpg" alt="Mutant" loading="lazy"><figcaption>Mutant</figcaption></figure>
+      <figure><img src="media/v2/crystals.jpg" alt="Machine hall" loading="lazy"><figcaption>Machine hall</figcaption></figure>
+      <figure><img src="media/v2/away.jpg" alt="Road to the station" loading="lazy"><figcaption>Road to the station</figcaption></figure>
+      <figure><img src="media/v2/yard.jpg" alt="Station yard" loading="lazy"><figcaption>Station yard</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="pane" id="playtest">
     <h2>Request a playtest</h2>
-    <p>The game is in closed alpha. Leave your email to ask for access. It is used only for playtest invites and is not shown to anyone else.</p>
+    <div class="in">
+      <p>Leave your email to ask for access. It is used only for playtest invites and is not shown to anyone else.</p>
+      <br>
     <form id="ask" action="https://docs.google.com/forms/d/e/1FAIpQLSdU15uF0blGLMLEVPCKKqyS7cNktMeeEz-DSiOBLTGpilolpQ/formResponse" method="post">
       <label>Email (required)<input type="email" name="entry.2002839837" required maxlength="200" autocomplete="email"></label>
       <label>Name or nickname (required)<input name="entry.1334671384" required maxlength="100" autocomplete="nickname"></label>
@@ -153,22 +117,37 @@
       <button class="full" type="submit">Send request</button>
     </form>
     <p id="sent" role="status"></p>
+    </div>
   </section>
-  <section class="block two">
-    <div><h3 class="small">Made by</h3><p class="links"><a href="https://dreamingsaints.com/team/stcost/">StCost: code, game design</a> <a href="https://dreamingsaints.com/team/sttaya/">StTaya: art, level design</a> <a href="https://dreamingsaints.com/team/stgrikus/">StGrikus: sound, music</a></p></div>
-    <div><h3 class="small">Follow</h3><p class="links"><a href="https://www.youtube.com/@COLLAPSEMACHINE">YouTube</a> <a href="https://www.reddit.com/r/COLLAPSEMACHINE">Reddit</a> <a href="https://www.instagram.com/collapsemachine">Instagram</a> <a href="https://bsky.app/profile/collapsemachine.bsky.social">Bluesky</a></p></div>
+  <section class="pane" id="team">
+    <h2>Team</h2>
+    <div class="in">
+      <p class="links"><a href="https://dreamingsaints.com/team/stcost/">StCost: code, game design</a> <a href="https://dreamingsaints.com/team/sttaya/">StTaya: art, level design</a> <a href="https://dreamingsaints.com/team/stgrikus/">StGrikus: sound, music</a></p>
+    </div>
   </section>
-  <footer>
-    <h3 class="small">Older version</h3>
-    <p>The older version and SolidOS in the browser are no longer updated. <a href="https://blog.dreamingsaints.com/139-collapse-machine-sneak-peek/">Read the post</a>.</p>
-  </footer>
-</main>
+  <section class="pane" id="follow">
+    <h2>Follow</h2>
+    <div class="in">
+      <p class="links"><a href="https://www.youtube.com/@COLLAPSEMACHINE">YouTube</a> <a href="https://www.reddit.com/r/COLLAPSEMACHINE">Reddit</a> <a href="https://www.instagram.com/collapsemachine">Instagram</a> <a href="https://bsky.app/profile/collapsemachine.bsky.social">Bluesky</a> <a href="https://blog.dreamingsaints.com/139-collapse-machine-sneak-peek/">Older version</a></p>
+    </div>
+  </section>
+</div>
 <script src="changelog/versions.js"></script>
 <script src="changelog/lettering.js"></script>
 <script>
-  ink(document.querySelector("h1"), "COLLAPSE MACHINE", Math.min(12, Math.max(3.4, (innerWidth - 48) / 100)));
-  for (const h of document.querySelectorAll("section.block > h2")) ink(h, h.textContent, innerWidth < 640 ? 3 : 4.4);
-  document.getElementById("latest").textContent = `Version ${VERSIONS[0].v}: ${VERSIONS[0].title}`;
+  ink(document.querySelector("h1"), "COLLAPSE MACHINE", innerWidth < 600 ? 3 : 7);
+  for (const h of document.querySelectorAll(".pane > h2")) ink(h, h.textContent, 2.6);
+  for (const a of document.querySelectorAll(".menu a")) ink(a, a.textContent, innerWidth < 600 ? 2.2 : 3.4);
+  document.getElementById("system").textContent = `SolidOS ${VERSIONS[0].v}`;
+  // the lattice tower from the game's menu
+  const lines = [], L = (a, b, c, d) => lines.push(`M${a} ${b}L${c} ${d}`);
+  const at = (i) => { const t = i / 9, y = 40 + 300 * t ** 1.25, w = 10 + 62 * t ** 1.25; return [130 - w, 130 + w, y]; };
+  for (let i = 0; i < 9; i++) {
+    const [a, b, y] = at(i), [c, d, z] = at(i + 1);
+    L(a, y, b, y); L(a, y, c, z); L(b, y, d, z); L(a, y, d, z); L(b, y, c, z); L(c, z, d, z);
+  }
+  L(130, 4, 130, 40); L(120, 16, 140, 16); L(122, 26, 138, 26); L(120, 40, 10, 340); L(140, 40, 250, 340);
+  document.querySelector(".tower").innerHTML = `<path d="${lines.join("")}"/>`;
   // the answers go to a Google Form; its reply cannot be read from here, only a failed connection shows
   const ask = document.getElementById("ask"), sent = document.getElementById("sent");
   ask.addEventListener("submit", (e) => {

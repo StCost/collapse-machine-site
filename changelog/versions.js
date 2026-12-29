@@ -196,9 +196,15 @@ const VERSIONS = [
 
 // Major plans only, nearest first. Planned, not done. No dates.
 const ROADMAP = [
-  { title: "2.1", lead: "Guns and a bigger world",
-    plans: ["Aiming over sights",
+  { title: "2.1", lead: "Gear, music and a bigger world",
+    plans: ["Music: the tracks of COLLAPSE MACHINE 2D, with a settings page for music",
+            "Food, medicine and shields",
             "Sixteen melee weapons, each fighting in its own way",
+            "Mutants use weapons and lose limbs",
+            "Mutants show their mood by the colour of their crystals: calm blue, alert yellow, fighting red",
+            "Boxes and chests to pack and carry, and loot boxes with weapons or tools",
+            "A closer view of the planet from low orbit in the ship's window",
+            "Aiming over sights",
             "Items and tools in finer detail, with ORDER's own look",
             "Land with plants, a giant tower, bridges and wires",
             "New storm and fire"] },

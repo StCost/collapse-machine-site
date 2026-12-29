@@ -6,6 +6,9 @@
 // Newest first. A new version is one new block at the top. No dates. title, image and caption are optional.
 // Public page: nothing unreleased here (no next version, no next operation).
 const VERSIONS = [
+  { v: "2.0.1", title: "Crash fix",
+    fixes: ["Fixed loose crystals that heaped together gaining far more worth than they held",
+            "Fixed a co-op guest's game being able to close because of such a heap"] },
   { v: "2.0", title: "Operations",
     image: "img/2.0.jpg", caption: "The capsule",
     new: ["The crew's ship: every operation starts there. The wide screen sets the place, the task and the difficulty and shows the crew",

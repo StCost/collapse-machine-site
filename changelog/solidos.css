@@ -67,3 +67,6 @@ dialog::backdrop { background: rgba(5, 2, 1, .9); }
 @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } html { scroll-behavior: auto; } }
 .name { color: var(--text); font-size: 18px; }
 a { color: var(--lamp); }
+/* year divider between entries */
+main .year { display: flex; align-items: center; gap: 14px; margin: 26px 0; color: var(--lamp); letter-spacing: .3em; }
+main .year::after { content: ""; flex: 1; height: 2px; background: var(--line); }

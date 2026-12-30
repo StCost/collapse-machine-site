@@ -5,6 +5,26 @@
 // Newest first. A new version is one new block at the top. No dates. title, image and caption are optional.
 // Public page: nothing unreleased here (no next version, no next operation).
 const VERSIONS = [
+  { v: "2.1", title: "Music and gear",
+    new: ["29 free music tracks, with one for the main menu",
+            "Music settings page with volumes, track switches and artist links",
+            "Food and medicine",
+            "Hand weapons and shields",
+            "Mutants that lose limbs and use weapons",
+            "Boxes and chests that can be packed and unpacked",
+            "Galaxy and moon outside the ship window"],
+    changes: ["Restyled ship and housing block",
+            "Start and Join in the main menu",
+            "You start at the ship window",
+            "No more climbing over ledges",
+            "Screen edge gap goes up to 25%",
+            "Bars under list settings",
+            "SolidOS does not start again after returning with the same character"],
+    fixes: ["Fixed a co-op guest's game closing because of a heap of crystals",
+            "Fixed heaped crystals gaining worth",
+            "Fixed the cursor lagging on the ship screen",
+            "Fixed flickering lamps in the housing block",
+            "Fixed a square behind the slider cursor"] },
   { v: "2.0", title: "Operations",
     image: "img/2.0.jpg", caption: "The capsule",
     new: ["Operations from the crew's ship. Its wide screen sets the place, task and difficulty",
@@ -190,13 +210,8 @@ const VERSIONS = [
 
 // Major plans only, nearest first. Planned, not done. No dates.
 const ROADMAP = [
-  { title: "2.1", lead: "Gear, music and a bigger world",
-    plans: ["Music from COLLAPSE MACHINE 2D, with music settings",
-            "Food, medicine and shields",
-            "Sixteen melee weapons",
-            "Mutants that use weapons and lose limbs",
-            "Mutant crystals that show their mood",
-            "Boxes, chests and loot boxes",
+  { title: "2.2", lead: "A bigger world",
+    plans: ["Mutant crystals that show their mood",
             "Closer view of the planet from the ship",
             "Aiming over sights",
             "Finer items and tools",

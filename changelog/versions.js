@@ -5,6 +5,13 @@
 // Newest first. A new version is one new block at the top. No dates. title, image and caption are optional.
 // Public page: nothing unreleased here (no next version, no next operation).
 const VERSIONS = [
+  { v: "2.3", year: 2026, title: "Guard up",
+    image: "img/2.3.jpg", caption: "Wrench guard",
+    changes: ["Block and shove with the wrench held up and pushed forward",
+            "Glass in the courier's cab shows from inside",
+            "Quieter mutant growls, louder close blasts"],
+    fixes: ["Fixed nails passing through thin doors and panels",
+            "Fixed a mast from the place below showing aboard the ship"] },
   { v: "2.2", year: 2026, title: "Alert and aboard",
     image: "img/2.2.jpg", caption: "The restyled ship",
     new: ["Ship report after an operation",
@@ -296,7 +303,7 @@ const EARLIER = [
 
 // Major plans only, nearest first. Planned, not done. No dates.
 const ROADMAP = [
-  { title: "2.3", lead: "A bigger world",
+  { title: "2.4", lead: "A bigger world",
     plans: ["Mutant crystals that show their mood",
             "Closer view of the planet from the ship",
             "Aiming over sights",

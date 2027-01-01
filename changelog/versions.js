@@ -371,11 +371,11 @@ const EARLIER = [
     new: ["Driving in a desert",
             "VR hands",
             "Local co-op between VR and PC"] },
-  { name: "Unity, 2018", year: 2018, title: "Rodium V2",
+  { name: "Unity, 2018", year: 2018, title: "Rhodium V2",
     noPicture: true,      // no real screenshot yet
     new: ["Top-down shooter",
             "Neon walls and lighting"] },
-  { name: "Prototype, 2017", year: 2017, title: "Rodium",
+  { name: "Prototype, 2017", year: 2017, title: "Rhodium",
     image: "img/u2017.svg", caption: "Drawing of the ASCII screen",
     new: ["Top-down race in the style of a block handheld",
             "Car made of symbols driving up without end",

@@ -2,7 +2,7 @@
 const log = document.getElementById("log");
 for (const r of ROADMAP) {
   const card = make("article", "planned"), head = make("div", "head"), body = make("div", "body plain"), ul = make("ul");
-  head.append(ink(make("h2"), r.title, 2.6), make("span", "name", r.lead), make("span", "tag", "PLANNED"));
+  head.append(ink(make("h2"), r.title, 2.6), make("span", "tag", "PLANNED"));
   ul.append(...r.plans.map((t) => make("li", "", t)));
   body.append(ul);
   card.append(head, body);

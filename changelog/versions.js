@@ -405,7 +405,7 @@ const EARLIER = [
 
 // Big features to look forward to, one list, no version numbers and no dates. Planned, not done.
 const ROADMAP = [
-  { title: "Big features", lead: "No dates",
+  { title: "Big features",
     plans: ["Creatures to catch and carry",
             "Living animals and plants",
             "Plants, a giant tower, bridges and wires",

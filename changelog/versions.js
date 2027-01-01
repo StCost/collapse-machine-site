@@ -5,6 +5,29 @@
 // Newest first. A new version is one new block at the top. No dates. title, image and caption are optional.
 // Public page: nothing unreleased here (no next version, no next operation).
 const VERSIONS = [
+  { v: "2.7", year: 2027, title: "Lifts and lightning",
+    image: "img/2.7.jpg", caption: "A lift in the tower",
+    new: ["Lifts in the tower stair corners, with motors that break and can be mended",
+            "Steam friends list with invite and join, and a choice of who can join",
+            "The evac ship flies into the sky and lands in your home ship's bay",
+            "Lightning in storms",
+            "Bleeding and critical blows with hand weapons",
+            "Feeling of panic when badly outnumbered"],
+    changes: ["New HUD layout: timer on top, one mission marker, statuses bottom left",
+            "Deadly difficulty brings more heavy and ranged enemies",
+            "Blades no longer break walls or dig; blunt weapons and the shovel do",
+            "Thrown items are heavier",
+            "Longer blades",
+            "Loot follows the difficulty",
+            "Wider, open tower stairs",
+            "Lighter distant models of heavy items"],
+    fixes: ["Fixed stutter right after explosions",
+            "Fixed the couch clipping into the lobby screen",
+            "Fixed the hole behind the ship window when looking away",
+            "Fixed floating text on the block bridges",
+            "Fixed a carried bench jumping with the view",
+            "Fixed the hidden helper's hand while being revived",
+            "Fixed confusing crystal counts"] },
   { v: "2.6", year: 2027, title: "Heavy hands",
     image: "img/2.6.jpg", caption: "Two-handed sword",
     new: ["Storm shotgun, nail gun, sword, rapier, staff, cargo hook and door shield",
@@ -357,7 +380,7 @@ const EARLIER = [
 
 // Major plans only, nearest first. Planned, not done. No dates.
 const ROADMAP = [
-  { title: "2.7", lead: "A bigger world",
+  { title: "2.8", lead: "A bigger world",
     plans: ["Mutant crystals that show their mood",
             "Closer view of the planet from the ship",
             "Aiming over sights",

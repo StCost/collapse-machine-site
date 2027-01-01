@@ -5,6 +5,20 @@
 // Newest first. A new version is one new block at the top. No dates. title, image and caption are optional.
 // Public page: nothing unreleased here (no next version, no next operation).
 const VERSIONS = [
+  { v: "2.6", year: 2027, title: "Heavy hands",
+    image: "img/2.6.jpg", caption: "Two-handed sword",
+    new: ["Storm shotgun, nail gun, sword, rapier, staff, cargo hook and door shield",
+            "Giving up when down",
+            "New look of food, water, medicine and shields"],
+    changes: ["The operation fails when nobody is left standing",
+            "No time limit for a downed crew member",
+            "Faster on Steam Deck",
+            "Threads are the usual bar style",
+            "Three soundtrack tracks removed"],
+    fixes: ["Fixed friends not getting into a Steam game",
+            "Fixed an invisible wall in hive passages",
+            "Fixed a frozen engineer's gun still moving",
+            "Fixed a mutant's head ending up in your view"] },
   { v: "2.5", year: 2026, title: "Arms out",
     image: "img/2.5.jpg", caption: "Both arms on the carbine",
     new: ["Your own arms, shoulder to fingers",
@@ -343,7 +357,7 @@ const EARLIER = [
 
 // Major plans only, nearest first. Planned, not done. No dates.
 const ROADMAP = [
-  { title: "2.6", lead: "A bigger world",
+  { title: "2.7", lead: "A bigger world",
     plans: ["Mutant crystals that show their mood",
             "Closer view of the planet from the ship",
             "Aiming over sights",

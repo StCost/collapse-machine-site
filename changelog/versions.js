@@ -6,7 +6,7 @@
 // Public page: nothing unreleased here (no next version, no next operation).
 const VERSIONS = [
   { v: "2.8", year: 2027, title: "Profiles",
-    image: "img/2.8.jpg", caption: "The evacuation ship and its new track",
+    image: "img/2.8.jpg", caption: "A themed room and the sign over its door",
     new: ["Profiles: your character and pockets are saved on your own PC and go with you into any game",
             "Rejoin a running operation where you left it",
             "Themed rooms that match the sign over the door",

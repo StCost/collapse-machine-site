@@ -376,11 +376,13 @@ const EARLIER = [
     new: ["Top-down shooter",
             "Neon walls and lighting"] },
   { name: "Prototype, 2017", year: 2017, title: "Rhodium",
-    image: "img/u2017.svg", caption: "Drawing of the ASCII screen",
-    new: ["Top-down race in the style of a block handheld",
-            "Car made of symbols driving up without end",
-            "Rocks and debris to avoid",
-            "ASCII frame"] },
+    image: "img/u2017.png", caption: "Screen of the rebuilt game",
+    new: ["Top-down race in a plain console window, all symbols",
+            "Car made of symbols driving up a wasteland without end",
+            "Rocks to avoid",
+            "Gears shifted on the numpad"],
+    note: "Rebuilt from memory, not the original code",
+    link: { text: "Source on GitHub", href: "https://github.com/StCost/rhodium" } },
 ];
 
 // Big features to look forward to, one list, no version numbers and no dates. Planned, not done.

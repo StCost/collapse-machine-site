@@ -31,6 +31,8 @@ for (const v of VERSIONS.concat(EARLIER)) {          // newest on top
   list(text, "Fixes", v.fixes);
   if (v.note) text.append(make("p", "note", v.note));
   if (v.link) { const a = make("a", "source", v.link.text); a.href = v.link.href; text.append(a); }
+  if (v.note) text.append(make("p", "note", v.note));
+  if (v.link) { const a = make("a", "source", v.link.text); a.href = v.link.href; text.append(a); }
   body.append(text);
   card.append(head, body);
   log.append(card);

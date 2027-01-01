@@ -71,3 +71,4 @@ a { color: var(--lamp); }
 main .year { display: flex; align-items: center; gap: 14px; margin: 26px 0; color: var(--lamp); letter-spacing: .3em; }
 main .year::after { content: ""; flex: 1; height: 2px; background: var(--line); }
 .note { margin: 12px 0 4px; color: var(--dim); }
+.note { margin: 12px 0 4px; color: var(--dim); }

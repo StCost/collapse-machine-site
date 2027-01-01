@@ -11,9 +11,10 @@ list.forEach((v, i) => {
   const prev = list[i + 1];
   if (prev && Math.round(v * 10) !== Math.round(prev * 10) + 1) bad.push(`${v} after ${prev}: must go up by exactly one`);
 });
-// every entry has a picture, and the file is there
+// every entry has a picture, and the file is there. noPicture: no real screenshot exists, and a made-up one is worse
 for (const e of versions.concat(earlier)) {
   if (!e.year) bad.push(`${e.v || e.name}: no year`);
+  if (e.noPicture) continue;
   if (!e.image || !require("fs").existsSync(require("path").join(__dirname, "..", "changelog", e.image))) bad.push(`${e.v || e.name}: no picture`);
 }
 if (bad.length) { console.error("changelog versions:\n  " + bad.join("\n  ")); process.exit(1); }

@@ -372,7 +372,7 @@ const EARLIER = [
             "VR hands",
             "Local co-op between VR and PC"] },
   { name: "Unity, 2018", year: 2018, title: "Neon shooter",
-    image: "img/u2018.svg", caption: "Drawing of the neon rooms",
+    noPicture: true,      // no real screenshot yet
     new: ["Top-down shooter",
             "Neon walls and lighting"] },
   { name: "Prototype, 2017", year: 2017, title: "Block race",
